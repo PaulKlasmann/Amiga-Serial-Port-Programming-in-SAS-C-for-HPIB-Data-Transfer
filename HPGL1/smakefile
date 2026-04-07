@@ -1,0 +1,21 @@
+
+all:
+	smake hpgl1
+
+allclean:
+	smake cleanexe
+	smake clean
+		
+hpgl1:
+	sc hpgl1.c 
+        slink from lib:c.o hpgl1.o to hpgl1 lib lib:sc.lib lib:amiga.lib 
+
+clean:
+
+	delete hpgl1.o
+	delete hpgl1.lnk
+	delete hpgl1.info
+
+	
+cleanexe:
+	delete hpgl1

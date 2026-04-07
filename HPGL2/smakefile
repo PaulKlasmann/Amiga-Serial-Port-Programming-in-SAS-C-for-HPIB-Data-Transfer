@@ -1,0 +1,22 @@
+# smake file for hpgl2.c
+
+all:
+	smake hpgl2
+
+allclean:
+	smake cleanexe
+	smake clean
+		
+hpgl2:
+	sc hpgl2.c 
+        slink from lib:c.o hpgl2.o to hpgl2 lib lib:sc.lib lib:amiga.lib 
+
+clean:
+
+	delete hpgl2.o
+	delete hpgl2.lnk
+	delete hpgl2.info
+
+	
+cleanexe:
+	delete hpgl2

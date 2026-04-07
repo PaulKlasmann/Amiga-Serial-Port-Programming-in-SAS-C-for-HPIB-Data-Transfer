@@ -1,0 +1,22 @@
+# smake file for hpgl6.c
+
+all:
+	smake hpgl6
+
+allclean:
+	smake cleanexe
+	smake clean
+		
+hpgl6:
+	sc hpgl6.c 
+        slink from lib:c.o hpgl6.o to hpgl6 lib lib:sc.lib lib:amiga.lib 
+
+clean:
+
+	delete hpgl6.o
+	delete hpgl6.lnk
+	delete hpgl6.info
+
+	
+cleanexe:
+	delete hpgl6

@@ -1,0 +1,22 @@
+# smake file for hpgl4.c
+
+all:
+	smake hpgl4
+
+allclean:
+	smake cleanexe
+	smake clean
+		
+hpgl4:
+	sc hpgl4.c 
+        slink from lib:c.o hpgl4.o to hpgl4 lib lib:sc.lib lib:amiga.lib 
+
+clean:
+
+	delete hpgl4.o
+	delete hpgl4.lnk
+	delete hpgl4.info
+
+	
+cleanexe:
+	delete hpgl4

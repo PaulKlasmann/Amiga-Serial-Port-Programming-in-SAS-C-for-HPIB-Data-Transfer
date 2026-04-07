@@ -1,0 +1,37 @@
+# Compiler and linker
+CC = sc
+LD = slink
+
+# Flags
+CFLAGS = 
+
+# Directories
+#SRC = src
+#BUILD = build
+
+# Object files
+OBJS = main.o gui.o hpgl.o
+
+# Default target
+all: hpglplot
+
+# Link step (separate from compile)
+hpglplot: $(OBJS)
+	$(LD) TO hpglplot FROM lib:c.o $(OBJS) LIB LIB:sc.lib LIB:amiga.lib
+
+# Compile steps
+main.o: main.c gui.h hpgl.h
+	$(CC) $(CFLAGS) main.c TO main.o
+
+gui.o: gui.c gui.h hpgl.h
+	$(CC) $(CFLAGS) gui.c TO gui.o
+
+hpgl.o: hpgl.c hpgl.h
+	$(CC) $(CFLAGS) hpgl.c TO hpgl.o
+
+# Clean
+clean:
+	delete main.o
+	delete gui.o
+	delete hpgl.o
+	delete hpglplot
